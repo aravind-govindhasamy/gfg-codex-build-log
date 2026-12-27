@@ -1,6 +1,18 @@
-# Build with Codex · Idea desk
+# Ghost Companion · Build with Codex
 
-Three small, interactive sketches for the GeeksforGeeks one-month challenge. The first question is which everyday problem is worth a month of work.
+**Selected direction · ESP32-S3-BOX-3**
+
+An offline desk ghost helps you start a task, makes a joke when invited and gives you quiet during focus time. An optional owner dashboard can draft a short note with OpenAI for you to edit before sending.
+
+![Owner dashboard with a simulated device and simulated OpenAI response](evidence/02/companion.gif)
+
+[Integration notes and test results](notes/02-companion.md) · [Desktop](evidence/02/companion.png) · [Phone width](evidence/02/mobile.png)
+
+The recording shows the working React controls with simulated device and AI responses. Hardware testing is pending. This public journal contains reviewed evidence and the earlier sketches. The combined source and licensed starter remain private.
+
+## Earlier idea desk
+
+Three initial sketches explored everyday problems before the hardware direction was chosen.
 
 **Try the sketches** by downloading the [project ZIP](https://github.com/aravind-govindhasamy/gfg-codex-build-log/archive/refs/heads/main.zip), extracting it and opening [index.html](index.html) in a browser. They run offline with sample data. Nothing is saved after a reload.
 
@@ -41,6 +53,6 @@ npm test
 
 With FFmpeg on the path, `npm run record` reruns the checks and refreshes the evidence for this experiment. It captures only the local page in an isolated browser. The orange outline shows the next control. Raw frames stay in the ignored `.capture/` folder. Review the output before committing.
 
-## Next experiment
+## Earlier recommendation
 
-Try **Repair Rewind** with three real steps and measure how much time it takes to document them. If recording each step gets in the way, try one photo with numbered pins. The competition entry is still open for selection.
+Repair Rewind was the first idea proposed for a user trial. The project has since moved to the ESP32 companion.

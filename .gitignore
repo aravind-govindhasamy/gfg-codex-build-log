@@ -1,5 +1,12 @@
 node_modules/
 .capture/
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.obj
+*.exe
+*.o
 *.webm
 *.mp4
 *.mov

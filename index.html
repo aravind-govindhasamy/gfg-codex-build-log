@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idea desk · Build with Codex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="mark" aria-hidden="true">✳</span> Build with Codex</div>
+  <div class="stamp">FIELD NOTES &nbsp; / &nbsp; 01</div>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1>Idea desk<span>.</span></h1><p>Three everyday problems. Try a small fix for each.</p></div>
+  <div class="desk">
+    <nav aria-label="Choose an experiment">
+      <button data-id="repair" aria-pressed="true"><small>01 &nbsp; / &nbsp; REPAIRS</small><strong>Repair Rewind</strong><span>Which screw goes where?</span></button>
+      <button data-id="cart" aria-pressed="false"><small>02 &nbsp; / &nbsp; GROCERIES</small><strong>Fair Cart</strong><span>Who owes what after a discount?</span></button>
+      <button data-id="leave" aria-pressed="false"><small>03 &nbsp; / &nbsp; ROUTINES</small><strong>Leave By</strong><span>Can I fit in a load of laundry?</span></button>
+    </nav>
+    <section aria-label="Interactive sample">
+      <div class="top"><b id="context"></b><button id="reset">↺ &nbsp; Reset</button></div>
+      <div id="sample"></div>
+      <div id="status" role="status" class="sr"></div>
+    </section>
+  </div>
+  <footer><span>27 DEC 2026 &nbsp; / &nbsp; EXPLORATION</span><span>Interactive sketches · Sample data</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

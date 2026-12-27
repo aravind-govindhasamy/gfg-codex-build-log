@@ -10,6 +10,14 @@ An offline desk ghost helps you start a task, makes a joke when invited and give
 
 The recording shows the working React controls with simulated device and AI responses. Hardware testing is pending. This public journal contains reviewed evidence and the earlier sketches. The combined source and licensed starter remain private.
 
+## CircuitDigest Cloud · Did the ghost actually change?
+
+Request 80% brightness and watch the last reading stay at 60% until the next device sample. This preview uses simulated MQTT device data, cloud responses and usage counters.
+
+![Ghost Companion cloud controls and sample account limits](evidence/03/circuitdigest.gif)
+
+[Cloud integration notes](notes/03-circuitdigest.md) · [Desktop](evidence/03/circuitdigest.png) · [Phone](evidence/03/circuitdigest-mobile.png)
+
 ## Earlier idea desk
 
 Three initial sketches explored everyday problems before the hardware direction was chosen.

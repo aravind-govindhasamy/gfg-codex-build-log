@@ -1,14 +1,36 @@
-# Ghost Companion · Build with Codex
+# Ghost Companion · One bug at a time
 
-**Selected direction · ESP32-S3-BOX-3**
+**GFG × OpenAI Build with Codex** &nbsp;·&nbsp; Offline mentor for the ESP32-S3-BOX-3
 
-An offline desk ghost helps you start a task, makes a joke when invited and gives you quiet during focus time. An optional owner dashboard can draft a short note with OpenAI for you to edit before sending.
+It’s 1:17 a.m. The last teammate has signed off. An empty list somehow has one item. Ghost asks, “What did you expect?” You pick a single line to change and run the test yourself.
+
+![Ghost debugging guide and editable JavaScript example in a browser](evidence/04/guide.png)
+
+## Try it in a minute
+
+[Download the repository](https://github.com/aravind-govindhasamy/gfg-codex-build-log/archive/refs/heads/main.zip), extract it and open **[index.html](index.html)** in a browser. No server, login or API key is needed.
+
+- **Debug** the deliberately broken counter. Edit line 2 and run both cases locally.
+- **My bug** lets you bring your own problem. Describe one small experiment in your own words. Reload to clear your notes.
+- **Focus** starts a quiet timer. You can also pause for a breath.
+
+[What changed with Codex](notes/04-one-bug.md) · [See both cases pass](evidence/04/fixed.png) · [Phone layout](evidence/04/mobile.png)
+
+## What runs where
+
+| Surface | What it does |
+| --- | --- |
+| Desk companion | The offline Mentor → Debug guide displays prompts. The developer controls the editor. A physical demonstration of the current build is pending. |
+| Browser | This repository runs the interactive example, session notes and timer independently of the hardware. |
+| Optional owner dashboard | Pair devices, choose a mode and review an optional OpenAI draft before saving. The licensed dashboard and firmware sources stay private. |
+
+## Earlier owner dashboard prototype
 
 ![Owner dashboard with a simulated device and simulated OpenAI response](evidence/02/companion.gif)
 
 [Integration notes and test results](notes/02-companion.md) · [Desktop](evidence/02/companion.png) · [Phone width](evidence/02/mobile.png)
 
-The recording shows the working React controls with simulated device and AI responses. Hardware testing is pending. This public journal contains reviewed evidence and the earlier sketches. The combined source and licensed starter remain private.
+The recording shows React controls with simulated device and AI responses. Hardware testing is pending.
 
 ## CircuitDigest Cloud · Did the ghost actually change?
 
@@ -22,7 +44,7 @@ Request 80% brightness and watch the last reading stay at 60% until the next dev
 
 Three initial sketches explored everyday problems before the hardware direction was chosen.
 
-**Try the sketches** by downloading the [project ZIP](https://github.com/aravind-govindhasamy/gfg-codex-build-log/archive/refs/heads/main.zip), extracting it and opening [index.html](index.html) in a browser. They run offline with sample data. Nothing is saved after a reload.
+**Try the sketches** by downloading the [project ZIP](https://github.com/aravind-govindhasamy/gfg-codex-build-log/archive/refs/heads/main.zip), extracting it and opening [sketches.html](sketches.html) in a browser. They run offline with sample data. Nothing is saved after a reload.
 
 [Discovery notes](notes/01-discovery.md) · [Test log](notes/01-checks.md) · [Screenshots and compressed GIFs](evidence/01/)
 
@@ -57,10 +79,9 @@ With Node.js 20 or later, npm and Google Chrome installed, run the following in 
 ```sh
 npm ci
 npm test
+npm run evidence
 ```
 
-With FFmpeg on the path, `npm run record` reruns the checks and refreshes the evidence for this experiment. It captures only the local page in an isolated browser. The orange outline shows the next control. Raw frames stay in the ignored `.capture/` folder. Review the output before committing.
+Run `npm run bundle` to make a single offline file at `build/Ghost-Companion.html`. It includes the original artwork, styles and JavaScript. It contains no film, private source or account details.
 
-## Earlier recommendation
-
-Repair Rewind was the first idea proposed for a user trial. The project has since moved to the ESP32 companion.
+The browser suite checks the guide at five widths and the original sketches at three widths. With FFmpeg on the path, `npm run record` reruns the checks and refreshes the evidence for this experiment. It captures only the local page in an isolated browser. The orange outline shows the next control. Raw frames stay in the ignored `.capture/` folder. Review the output before committing.

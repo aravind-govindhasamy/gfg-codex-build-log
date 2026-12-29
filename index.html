@@ -2,31 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Idea desk · Build with Codex</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ghost Companion · Offline debugging guide</title>
+  <meta name="description" content="Debug a tiny counting bug with Ghost. Change one line, run two local tests and start a quiet focus session.">
+  <link rel="icon" href="ghost.svg">
+  <link rel="stylesheet" href="mentor.css">
+  <script defer src="skyline.js"></script>
+  <script defer src="mentor.js"></script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <div class="brand"><span class="mark" aria-hidden="true">✳</span> Build with Codex</div>
-  <div class="stamp">FIELD NOTES &nbsp; / &nbsp; 01</div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bug" viewBox="0 0 24 24"><path d="m9 3 2 3m4-3-2 3M5 14H2m20 0h-3M3 7l3 3m15-3-3 3M3 21l3-3m15 3-3-3M6 11h12m-6 1v8"/><rect x="6" y="6" width="12" height="15" rx="6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M5 16h9a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <div class="brand"><img src="ghost.svg" alt="" width="36" height="36">Ghost Companion</div>
+  <nav aria-label="Workspace">
+    <button id="debug" aria-pressed="true"><svg><use href="#bug"/></svg>Debug</button>
+    <button id="personal" aria-pressed="false"><svg><use href="#code"/></svg>My bug</button>
+    <button id="focus" aria-pressed="false"><svg><use href="#clock"/></svg>Focus<span id="miniTime"></span></button>
+    <button id="about"><svg><use href="#book"/></svg>How it works</button>
+  </nav>
+  <a id="journal" target="_blank" rel="noopener noreferrer" href="https://github.com/aravind-govindhasamy/gfg-codex-build-log">Build log <svg><use href="#out"/></svg></a>
 </div></header>
 <main class="wrap">
-  <div class="heading"><h1>Idea desk<span>.</span></h1><p>Three everyday problems. Try a small fix for each.</p></div>
-  <div class="desk">
-    <nav aria-label="Choose an experiment">
-      <button data-id="repair" aria-pressed="true"><small>01 &nbsp; / &nbsp; REPAIRS</small><strong>Repair Rewind</strong><span>Which screw goes where?</span></button>
-      <button data-id="cart" aria-pressed="false"><small>02 &nbsp; / &nbsp; GROCERIES</small><strong>Fair Cart</strong><span>Who owes what after a discount?</span></button>
-      <button data-id="leave" aria-pressed="false"><small>03 &nbsp; / &nbsp; ROUTINES</small><strong>Leave By</strong><span>Can I fit in a load of laundry?</span></button>
-    </nav>
-    <section aria-label="Interactive sample">
-      <div class="top"><b id="context"></b><button id="reset">↺ &nbsp; Reset</button></div>
-      <div id="sample"></div>
-      <div id="status" role="status" class="sr"></div>
+  <div class="hero">
+    <canvas width="448" height="84" aria-hidden="true"></canvas>
+    <img class="mascot" alt="" src="ghost.svg">
+    <div class="intro">
+      <div class="kicker"><i></i>Offline mentor</div>
+      <h1>One bug <span>at a time.</span></h1>
+      <p>Ghost asks the questions. You find the fix.</p>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to run the guide and the two sample tests locally.</noscript>
+  <div id="workspace">
+    <section class="guide" aria-label="Debug guide">
+      <div class="row title"><h2><img src="ghost.svg" alt="" width="28" height="28">Debug guide</h2><small id="step"></small></div>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="prompt" aria-live="polite" aria-atomic="true">
+        <h3 id="question"></h3>
+        <p id="hint"></p>
+      </div>
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <p id="feedback" role="status"></p>
+      <div class="row actions">
+        <button id="back"><svg class="flip"><use href="#arrow"/></svg>Back</button>
+        <button id="next" class="primary"><span>Next</span><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="editor" aria-label="Seeded bug">
+      <div class="row file">
+        <h2><svg><use href="#code"/></svg>count.js</h2>
+        <small>Sample bug</small>
+        <button id="reset"><svg><use href="#undo"/></svg>Reset</button>
+      </div>
+      <div class="source" aria-label="Sample JavaScript function">
+        <code><b>function</b> <em>count</em>(items) {</code>
+        <code class="editable">  <b>let</b> total = <select id="start" aria-label="Starting count"><option>-1</option><option>0</option><option selected>1</option><option>2</option></select>;<span class="annotation">← edit me</span></code>
+        <code>  <b>for</b> (<b>const</b> item <b>of</b> items) {</code>
+        <code>    total++;</code>
+        <code>  }</code>
+        <code>  <b>return</b> total;</code>
+        <code>}</code>
+      </div>
+      <div class="output">
+        <div class="row">
+          <h2>Test results</h2>
+          <button id="run"><svg><use href="#play"/></svg>Run tests</button>
+        </div>
+        <div role="status" id="results" aria-atomic="true"></div>
+      </div>
     </section>
   </div>
-  <footer><span>27 DEC 2026 &nbsp; / &nbsp; EXPLORATION</span><span>Interactive sketches · Sample data</span></footer>
+  <div id="notebook" hidden>
+    <section class="guide" aria-label="Personal debug guide">
+      <div class="row title"><h2><img src="ghost.svg" alt="" width="28" height="28">My bug</h2><small id="ownStep"></small></div>
+      <progress id="ownProgress" max="5" value="1" aria-label="Guide progress"></progress>
+      <h3><label for="thought" id="ownQuestion"></label></h3>
+      <p id="ownHint"></p>
+      <textarea id="thought" rows="4" placeholder="Think aloud or write a few words…" maxlength="500" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row actions">
+        <button id="previous"><svg class="flip"><use href="#arrow"/></svg>Back</button>
+        <button id="forward" class="primary">Next</button>
+      </div>
+    </section>
+    <section class="guide notes" aria-label="Session notes">
+      <div class="row"><h2>Session notes</h2><button id="clear">Clear notes</button></div>
+      <dl id="summary"></dl>
+      <p>Notes stay in this tab until you reload. Leave out code and secrets.</p>
+    </section>
+  </div>
+  <section id="timer" aria-label="Focus timer" hidden>
+    <h2>Focus timer</h2>
+    <div id="time" role="timer">25:00</div>
+    <p id="timerMessage" role="status">Pick one task. Ghost will stay quiet.</p>
+    <div class="durations" role="group" aria-label="Session length">
+      <button aria-pressed="false">5 min</button><button aria-pressed="true">25 min</button><button aria-pressed="false">45 min</button>
+    </div>
+    <div class="controls"><button id="stop">Reset</button><button class="primary" id="toggle">Start focus</button></div>
+  </section>
+  <footer class="row">
+    <span>Ghost Companion <span class="divider">/</span> Browser demo</span>
+    <button id="breathe"><svg><use href="#wind"/></svg>Take a breath</button>
+  </footer>
 </main>
-<script src="app.js"></script>
+<dialog id="help" aria-labelledby="helpTitle">
+  <form method="dialog"><button aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <h2 id="helpTitle">How it works</h2>
+  <h3>Try the sample bug</h3>
+  <p>Counting an empty list gives one. Follow the prompts, edit the highlighted starting value, then run both tests. Reset restores the bug.</p>
+  <h3>Working on your own code?</h3>
+  <p>Open My bug. Say what you expected, what happened and what changed. Pick one change and rerun the smallest test on your computer. Start a quiet timer under Focus.</p>
+  <h3>On the physical Ghost</h3>
+  <p>On an ESP32-S3-BOX-3, open Mentor → Debug for offline prompts. You edit and test on your computer. This browser exercise runs its own example locally and never reads your files. Reload to clear the session.</p>
+  <a href="https://github.com/aravind-govindhasamy/gfg-codex-build-log" target="_blank" rel="noopener noreferrer">Explore the build log <svg><use href="#out"/></svg></a>
+</dialog>
+<dialog id="clearNotes" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">Clear all five notes?</h2>
+  <p>This removes your notes from this tab.</p>
+  <form method="dialog" class="row actions"><button value="keep">Cancel</button><button class="primary" value="erase">Clear notes</button></form>
+</dialog>
+<dialog id="pause" aria-labelledby="breathTitle">
+  <h2 id="breathTitle">Take a breath</h2>
+  <div class="orb"><img src="ghost.svg" alt="" width="56" height="56"></div>
+  <p id="phase" role="status">Breathe in</p>
+  <form method="dialog"><button class="primary">Done</button></form>
+</dialog>
 </body>
 </html>

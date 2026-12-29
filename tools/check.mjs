@@ -11,7 +11,7 @@ const errors = [];
 async function open(width, height) {
   const page = await browser.newPage({viewport:{width,height}});
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto(pathToFileURL(resolve('index.html')).href);
+  await page.goto(pathToFileURL(resolve('sketches.html')).href);
   return page;
 }
 

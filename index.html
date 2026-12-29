@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ghost Companion · Offline debugging guide</title>
-  <meta name="description" content="Debug a tiny counting bug with Ghost. Change one line, run two local tests and start a quiet focus session.">
-  <link rel="icon" href="ghost.svg">
+  <title>Ghost Companion · Bude Made</title>
+  <meta name="description" content="Debug a tiny counting bug with Ghost. Change one line, run two local tests and explore 41 ESP32 screens and states from two firmware builds.">
+  <meta name="theme-color" content="#0066cc">
+  <link rel="icon" href="brand/favicon.ico">
+  <link rel="apple-touch-icon" href="brand/icon-192.png">
+  <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="mentor.css">
+  <link rel="stylesheet" href="tour.css">
   <script defer src="skyline.js"></script>
   <script defer src="mentor.js"></script>
+  <script defer src="screens.js"></script>
+  <script defer src="tour.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -23,23 +29,26 @@
   <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M5 16h9a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7zM9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M10 16h4"/></symbol>
 </svg>
 <header><div class="wrap top">
-  <div class="brand"><img src="ghost.svg" alt="" width="36" height="36">Ghost Companion</div>
+  <a class="brand" href="#demo" aria-label="Bude Made · Ghost Companion home"><img src="brand/bude-made-symbol.png" alt="" width="42" height="42"><span>Bude<span>Made</span><small>By Bude Global</small></span></a>
   <nav aria-label="Workspace">
     <button id="debug" aria-pressed="true"><svg><use href="#bug"/></svg>Debug</button>
     <button id="personal" aria-pressed="false"><svg><use href="#code"/></svg>My bug</button>
     <button id="focus" aria-pressed="false"><svg><use href="#clock"/></svg>Focus<span id="miniTime"></span></button>
     <button id="about"><svg><use href="#book"/></svg>How it works</button>
   </nav>
-  <a id="journal" target="_blank" rel="noopener noreferrer" href="https://github.com/aravind-govindhasamy/gfg-codex-build-log">Build log <svg><use href="#out"/></svg></a>
+  <a id="screensLink" href="#screens"><svg><use href="#box"/></svg>ESP32 screens</a>
 </div></header>
 <main class="wrap">
+  <div id="exercise">
   <div class="hero">
     <canvas width="448" height="84" aria-hidden="true"></canvas>
     <img class="mascot" alt="" src="ghost.svg">
     <div class="intro">
-      <div class="kicker"><i></i>Offline mentor</div>
+      <div class="kicker"><i></i>Ghost Companion · Offline mentor</div>
       <h1>One bug <span>at a time.</span></h1>
       <p>Ghost asks the questions. You find the fix.</p>
     </div>
@@ -111,8 +120,41 @@
     </div>
     <div class="controls"><button id="stop">Reset</button><button class="primary" id="toggle">Start focus</button></div>
   </section>
+  </div>
+  <div id="tour" hidden>
+    <div class="tour-heading"><div><div class="kicker">ESP32-S3-BOX-3</div>
+      <h1>Screen <span>guide.</span></h1></div>
+      <a href="#demo"><svg class="flip"><use href="#arrow"/></svg>Back to demo</a>
+    </div>
+    <div id="groups" role="group" aria-label="Screen groups"></div>
+    <section class="feature" aria-label="Device preview">
+      <figure>
+        <div class="shell"><img id="render" alt="" width="320" height="240"></div>
+        <figcaption>PC render · 320 × 240 · Sample data</figcaption>
+      </figure>
+      <div class="details">
+        <div aria-live="polite" aria-atomic="true">
+          <div id="build"></div>
+          <h2 id="screenName"></h2>
+          <p id="path"></p>
+          <p id="copy"></p>
+        </div>
+        <div class="pager">
+          <button id="prevScreen" aria-label="Previous screen"><svg class="flip"><use href="#arrow"/></svg></button>
+          <span id="count"></span>
+          <button id="nextScreen" aria-label="Next screen"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div id="thumbnails" aria-label="Screens in this group" role="group"></div>
+    <p class="versions">The contest build includes Debug and Sensors. Module 21 (0fa3944) adds chat modes and Arcade on a separate firmware branch. These previews use sample data. They don’t connect to a device.</p>
+  </div>
+  <aside class="products" aria-label="More from Bude Made">
+    <a href="https://starter.budeglobal.in/" target="_blank" rel="noopener noreferrer"><span class="tile-icon"><svg><use href="#code"/></svg></span><span>FastAPI Starter<small>Build your next app with FastAPI and React.</small></span><svg><use href="#out"/></svg></a>
+    <a href="https://shop.budeglobal.in/" target="_blank" rel="noopener noreferrer"><span class="tile-icon"><svg><use href="#bag"/></svg></span><span>Bude Made Shop<small>Shop 3D prints and handmade gifts from India.</small></span><svg><use href="#out"/></svg></a>
+  </aside>
   <footer class="row">
-    <span>Ghost Companion <span class="divider">/</span> Browser demo</span>
+    <a id="journal" aria-label="GFG × OpenAI Build with Codex · Ghost Companion build log" target="_blank" rel="noopener noreferrer" href="https://github.com/aravind-govindhasamy/gfg-codex-build-log">GFG × OpenAI · Build with Codex <svg><use href="#out"/></svg></a>
     <button id="breathe"><svg><use href="#wind"/></svg>Take a breath</button>
   </footer>
 </main>

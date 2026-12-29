@@ -1,0 +1,74 @@
+#screensLink {background:var(--blue);color:white;white-space:nowrap}
+#screensLink:hover {background:#004da3}
+#screensLink[aria-current=page] {color:var(--blue);background:#e9f2ff}
+#tour {padding:36px 0 0}
+.tour-heading,#groups,.pager {display:flex;align-items:center;gap:10px}
+.tour-heading {justify-content:space-between}
+.tour-heading a {color:var(--blue);padding:0}
+#tour .kicker,#tour h1 span {color:var(--clay)}
+#tour h1 {margin:8px 0;font-size:clamp(34px,4vw,50px)}
+#groups {margin:16px 0;flex-wrap:wrap;gap:6px}
+#groups button {color:var(--muted)}
+#groups [aria-pressed=true] {color:white;background:var(--blue)}
+.feature {display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden;scroll-margin:14px}
+.feature figure {margin:0;padding:36px 22px 18px;display:grid;justify-items:center;align-content:center;background:radial-gradient(#ffffff44 1px,transparent 1.3px) center/18px 18px,linear-gradient(145deg,#4169e1,#284eb7);color:white}
+.shell {width:min(100%,388px);border-radius:10% / 12%;background:linear-gradient(135deg,white,#dcdfec);padding:6% 7%;box-shadow:inset 0 -5px 4px #909dba,0 5px 0 #43557d,0 16px 24px #001c6788;position:relative}
+.shell:after {content:"";position:absolute;width:3%;aspect-ratio:1;bottom:5%;left:48.5%;background:#ff8868;border-radius:50%}
+#render {width:100%;height:auto;display:block;border-radius:4%;box-shadow:0 0 0 clamp(10px,1.4vw,19px) #111827}
+.feature figcaption {margin-top:24px;font:12px var(--mono)}
+.details {padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;align-items:start;justify-content:center}
+#build {font:700 12px var(--mono);letter-spacing:1.2px;color:var(--clay);text-transform:uppercase}
+#screenName {font-size:clamp(27px,3vw,40px);line-height:1.2;letter-spacing:-.045em;margin:10px 0}
+#path {font:600 14px/1.5 var(--mono);color:var(--blue)}
+#copy {font-size:16px;line-height:1.65;margin:16px 0 25px;max-width:48ch}
+.pager {gap:16px;font:600 14px var(--mono)}
+.pager button {border:1px solid var(--line);width:44px;height:44px;padding:0;border-radius:50%;color:var(--blue)}
+#nextScreen {background:var(--blue);color:white}
+#nextScreen:hover {background:#004da3}
+#thumbnails {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:20px 0}
+#thumbnails a {flex-direction:column;justify-content:flex-start;text-align:center;background:white;border:1px solid var(--line);font-size:13px;padding:9px}
+#thumbnails img {display:block;width:100%;max-width:148px;height:auto;border-radius:5px}
+#thumbnails a:hover,#thumbnails [aria-current=page] {background:#eef5ff;box-shadow:0 0 0 2px var(--blue);color:var(--blue)}
+.versions {font-size:14px}
+@media(min-width:791px) and (max-width:920px){
+  nav button {padding:0 6px;font-size:13px}
+  .top nav svg {display:none}
+  #screensLink {padding:0 10px}
+  .source code {font-size:13px}
+}
+@media(max-width:790px){
+  .feature {grid-template-columns:1fr}
+  .feature figure {padding:22px 20px 12px}
+  .shell {max-width:350px;padding:24px}
+  .shell:after {bottom:15px;width:9px;left:calc(50% - 4.5px)}
+  #tour {padding:20px 0 0}
+  #groups {gap:4px}
+  #groups button {padding:0 6px;font-size:12px;min-height:36px}
+  #copy {font-size:15px;margin:10px 0 16px}
+  .details {padding:20px}
+  .tour-heading a {font-size:13px}
+  #thumbnails {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #thumbnails a {padding:6px;font-size:12px}
+  .intro .kicker {max-width:195px;letter-spacing:1px}
+}
+@media(max-width:520px){
+  .tour-heading h1 span {display:inline}
+  .tour-heading {align-items:start}
+  .tour-heading a {min-height:18px}
+  #tour h1 {font-size:26px}
+  #tour .kicker {letter-spacing:1px}
+  #thumbnails {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature figcaption {font-size:11px}
+  .top {row-gap:8px}
+  #screensLink {gap:4px;padding:0 7px;font-size:12px}
+  #screensLink svg {width:16px}
+  .intro .kicker {font-size:10px;max-width:170px}
+  .hero .intro h1 {font-size:28px}
+}
+@media(max-width:360px){
+  #screensLink svg {display:none}
+  .hero .intro h1 {font-size:26px}
+  .tour-heading a svg {display:none}
+  .file small {display:none}
+  .result {font-size:11px}
+}

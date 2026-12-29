@@ -2,9 +2,10 @@
   "name": "gfg-codex-build-log",
   "private": true,
   "scripts": {
+    "guide": "node tools/readme.mjs",
     "bundle": "node tools/pack.mjs",
     "evidence": "node tools/evidence.mjs",
-    "test": "node tools/mentor.mjs && node tools/check.mjs",
+    "test": "node tools/readme.mjs --check && node tools/mentor.mjs && node tools/screens.mjs && node tools/check.mjs",
     "record": "node tools/check.mjs --record"
   },
   "devDependencies": {

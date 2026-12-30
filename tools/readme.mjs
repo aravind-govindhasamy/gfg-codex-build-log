@@ -13,7 +13,7 @@ const guide = [
   '<!-- screen-guide -->',
   '## ESP32 screen guide',
   '',
-  'Open the [interactive tour]('+prefix+'index.html#screens) in your local copy. Use the arrows to browse all '+count+' screens and states. On GitHub, select a screen name below to see its full 320 × 240 PC render.',
+  'Explore [all '+count+' screens on the React homepage](https://ghost.budeglobal.in/#screens). Select a preview to enlarge it or use the group links to jump between sections. On GitHub, select a screen name below to see its full 320 × 240 PC render.',
   '',
   'The contest firmware has **Debug** and **Sensors**. The separate module 21 revision **0fa3944** includes **Arcade**, **Red Chip** and **Flirt**. The examples use sample data. A hardware run of the integrated build is still pending.',
   '',

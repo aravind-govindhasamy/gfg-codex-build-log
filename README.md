@@ -10,7 +10,9 @@ It’s 1:17 a.m. The last teammate has signed off. An empty list somehow has one
 
 ## Try it in a minute
 
-[Download the repository](https://github.com/aravind-govindhasamy/gfg-codex-build-log/archive/refs/heads/main.zip), extract it and open **[index.html](index.html)** in a browser. No server, login or API key is needed.
+**[Try the live demo](https://ghost.budeglobal.in/#demo)** · [Browse 41 ESP32 screens](https://ghost.budeglobal.in/#screens) · [Take notes and focus](https://ghost.budeglobal.in/#daily-life)
+
+The [React homepage](https://ghost.budeglobal.in/) brings the whole walkthrough together. No account, API key or hardware is needed.
 
 - **Debug** the deliberately broken counter. Edit line 2 and run both cases locally.
 - **My bug** lets you bring your own problem. Describe one small experiment in your own words. Reload to clear your notes.
@@ -26,14 +28,14 @@ It’s 1:17 a.m. The last teammate has signed off. An empty list somehow has one
 | Browser | This repository runs the interactive example, session notes and timer independently of the hardware. |
 | Optional owner dashboard | Pair devices, choose a mode and review an optional OpenAI draft before saving. The licensed dashboard and firmware sources stay private. |
 
-[How we built the screen guide](notes/05-screen-guide.md) · [Phone view](evidence/05/mobile.png)
+[The React homepage](notes/06-react-home.md) · [How we built the screen guide](notes/05-screen-guide.md) · [Phone view](evidence/05/mobile.png)
 
 ![Ghost Companion screen guide with a PC render of the device](evidence/05/tour.png)
 
 <!-- screen-guide -->
 ## ESP32 screen guide
 
-Open the [interactive tour](index.html#screens) in your local copy. Use the arrows to browse all 41 screens and states. On GitHub, select a screen name below to see its full 320 × 240 PC render.
+Explore [all 41 screens on the React homepage](https://ghost.budeglobal.in/#screens). Select a preview to enlarge it or use the group links to jump between sections. On GitHub, select a screen name below to see its full 320 × 240 PC render.
 
 The contest firmware has **Debug** and **Sensors**. The separate module 21 revision **0fa3944** includes **Arcade**, **Red Chip** and **Flirt**. The examples use sample data. A hardware run of the integrated build is still pending.
 
@@ -120,9 +122,9 @@ The contest firmware has **Debug** and **Sensors**. The separate module 21 revis
 
 <!-- end-screen-guide -->
 
-## Publish the browser demo
+## Offline workshop archive
 
-Run `npm run bundle` with Node 22 or newer. Publish the **contents of `build/site/`** to a static host with `index.html` at its root. It also works under a subdirectory. Open `#screens` for the tour or `#screen-arcade` for the separate Arcade build. No environment variables or owner services are required.
+The original workshop exercise is preserved here so you can reproduce the earlier captures offline. Run `npm run bundle` with Node 22 or newer. The deployed site is built separately from the React app.
 
 For an offline handout, open `build/Ghost-Companion.html`. The browser exercise, tour, fonts and artwork are embedded. Visiting the shop, starter or GitHub requires a connection.
 

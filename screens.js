@@ -2,7 +2,7 @@
 globalThis.ghostGuide = [
   {
     "name": "Essentials",
-    "build": "Contest firmware",
+    "build": "Debug build",
     "pages": [
       {
         "id": "face",
@@ -64,7 +64,7 @@ globalThis.ghostGuide = [
   },
   {
     "name": "Debug",
-    "build": "Contest firmware",
+    "build": "Debug build",
     "pages": [
       {
         "id": "mentor",
@@ -112,7 +112,7 @@ globalThis.ghostGuide = [
   },
   {
     "name": "Daily life",
-    "build": "Contest firmware",
+    "build": "Debug build",
     "pages": [
       {
         "id": "focus",
@@ -202,14 +202,14 @@ globalThis.ghostGuide = [
   },
   {
     "name": "New modes",
-    "build": "Module 21 · 0fa3944",
+    "build": "Module 21 · 3c7f956",
     "pages": [
       {
         "id": "extended",
         "title": "Extended Home",
         "path": "Face → Menu",
-        "body": "The newer module adds a third row. Arcade opens the full menu. Fly, Sounds and Clock skip directly to those pages. Use the contest build for the five Debug prompts and Sensors.",
-        "image": "evidence/05/extended.png"
+        "body": "Module 21 adds a third row. Arcade opens the full menu. Fly, SOS and Clock skip directly to those pages. On a box set up for the rover, Rover takes the place of Clock. The five Debug prompts and Sensors are in the separate Debug build.",
+        "image": "evidence/06/extended.png"
       },
       {
         "id": "modes",
@@ -228,8 +228,49 @@ globalThis.ghostGuide = [
     ]
   },
   {
+    "name": "SOS and Rover",
+    "build": "Module 21 · 3c7f956",
+    "pages": [
+      {
+        "id": "support-21",
+        "title": "Support in module 21",
+        "path": "Home → Support",
+        "body": "Choose a feeling or situation to hear a recorded response. The bottom row opens Breathe, Focus or SOS.",
+        "image": "evidence/06/support.png"
+      },
+      {
+        "id": "sos",
+        "title": "SOS",
+        "path": "Home → SOS",
+        "body": "Press the red button to raise an alert in CircuitDigest Cloud. Nobody is told until the owner adds an automation there, by WhatsApp, SMS or email. It needs Wi-Fi and does not replace a phone call in an emergency.",
+        "image": "evidence/06/sos.png"
+      },
+      {
+        "id": "sos-sent",
+        "title": "SOS sent",
+        "path": "SOS → After a press",
+        "body": "SENT appears only after the cloud confirms the alert. It does not mean that somebody has read it. Without a connection the box keeps trying for ten minutes and says so. I am safe now clears the alert.",
+        "image": "evidence/06/sos-sent.png"
+      },
+      {
+        "id": "rover-face",
+        "title": "Rover on the face",
+        "path": "While the rover drives",
+        "body": "An arrow shows the direction and the line beside it the speed, whoever is driving. Touch the face to stop the rover.",
+        "image": "evidence/06/rover-face.png"
+      },
+      {
+        "id": "rover",
+        "title": "Rover",
+        "path": "Home → Rover",
+        "body": "A large STOP, the battery, the quality of the position, Go home and Photo. Say “rover forward”, “rover left” or “rover stop” from the face. The box does not listen on this page. The values shown are examples.",
+        "image": "evidence/06/rover.png"
+      }
+    ]
+  },
+  {
     "name": "Arcade",
-    "build": "Module 21 · 0fa3944",
+    "build": "Module 21 · 3c7f956",
     "pages": [
       {
         "id": "arcade",
@@ -262,7 +303,7 @@ globalThis.ghostGuide = [
       {
         "id": "sounds",
         "title": "Sounds",
-        "path": "Home → Sounds",
+        "path": "Arcade → Sounds",
         "body": "Tap any of ten sound pads, from Horn and Siren to Won and Lost. Set the speaker level in Arcade settings if the box is quiet.",
         "image": "evidence/05/sounds.png"
       },

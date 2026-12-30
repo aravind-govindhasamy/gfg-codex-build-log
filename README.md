@@ -1,16 +1,22 @@
-# Ghost Companion · One bug at a time
+# Ghost Companion · A desk ghost that drives
 
-**GFG × OpenAI Build with Codex** &nbsp;·&nbsp; Offline mentor for the ESP32-S3-BOX-3
+**GFG × OpenAI Build with Codex** · Module 21 · ESP32-S3-BOX-3
 
-It’s 1:17 a.m. The last teammate has signed off. An empty list somehow has one item. Ghost asks, “What did you expect?” You pick a single line to change and run the test yourself.
+Ghost keeps track of reminders and focus sessions at your desk. It recognises 359 phrases offline and sends open-ended questions to a Jetson Orin NX. Say “rover forward” to request a short move from a six-wheel rover. Say “rover stop” or tap Ghost’s face to stop it.
 
-![Ghost debugging guide and editable JavaScript example in a browser](evidence/05/demo.png)
+**[Explore the homepage](https://ghost.budeglobal.in/)** · [Voice and rover](https://ghost.budeglobal.in/#drive) · [Cloud and SOS](https://ghost.budeglobal.in/#cloud) · [Games](https://ghost.budeglobal.in/#games) · [Hardware](https://ghost.budeglobal.in/#parts) · [46 screens](https://ghost.budeglobal.in/#screens)
+
+![Ghost showing the forward command on its face](evidence/06/rover-face.png) ![Rover panel with a large STOP button](evidence/06/rover.png)
+
+*Device preview · PC render · Sample values*
+
+On 30 December 2026, the rover responded to voice commands and both stop controls with its wheels raised. Floor driving and outdoor return remain untested. CircuitDigest Cloud can acknowledge an SOS alert. Delivery to a person depends on a configured automation and remains unverified.
 
 **From Bude Made** &nbsp; [FastAPI Starter](https://starter.budeglobal.in/) for FastAPI and React apps &nbsp;·&nbsp; [Bude Made Shop](https://shop.budeglobal.in/) for 3D prints and handmade gifts from independent makers across India.
 
-## Try it in a minute
+## Try the separate Debug build in a minute
 
-**[Try the live demo](https://ghost.budeglobal.in/#demo)** · [Browse 41 ESP32 screens](https://ghost.budeglobal.in/#screens) · [Take notes and focus](https://ghost.budeglobal.in/#daily-life)
+**[Try the live demo](https://ghost.budeglobal.in/#demo)** · [Browse 46 ESP32 screens](https://ghost.budeglobal.in/#screens) · [Take notes and focus](https://ghost.budeglobal.in/#daily-life)
 
 The [React homepage](https://ghost.budeglobal.in/) brings the whole walkthrough together. No account, API key or hardware is needed.
 
@@ -24,7 +30,7 @@ The [React homepage](https://ghost.budeglobal.in/) brings the whole walkthrough 
 
 | Surface | What it does |
 | --- | --- |
-| Desk companion | The offline Mentor → Debug guide displays prompts. The developer controls the editor. A physical demonstration of the current build is pending. |
+| Debug build | The offline Mentor → Debug guide displays prompts. The developer controls the editor. A physical demonstration of this build is pending. |
 | Browser | This repository runs the interactive example, session notes and timer independently of the hardware. |
 | Optional owner dashboard | Pair devices, choose a mode and review an optional OpenAI draft before saving. The licensed dashboard and firmware sources stay private. |
 
@@ -35,12 +41,12 @@ The [React homepage](https://ghost.budeglobal.in/) brings the whole walkthrough 
 <!-- screen-guide -->
 ## ESP32 screen guide
 
-Explore [all 41 screens on the React homepage](https://ghost.budeglobal.in/#screens). Select a preview to enlarge it or use the group links to jump between sections. On GitHub, select a screen name below to see its full 320 × 240 PC render.
+Explore [all 46 screens on the React homepage](https://ghost.budeglobal.in/#screens). Select a preview to enlarge it or use the group links to jump between sections. On GitHub, select a screen name below to see its full 320 × 240 PC render.
 
-The contest firmware has **Debug** and **Sensors**. The separate module 21 revision **0fa3944** includes **Arcade**, **Red Chip** and **Flirt**. The examples use sample data. A hardware run of the integrated build is still pending.
+The separate Debug build has **Debug** and **Sensors**. Module 21 revision **3c7f956** adds **Arcade**, **Red Chip**, **Flirt**, **SOS** and **Rover**, and runs on our BOX-3. The previews are PC renders with sample data.
 
 <details>
-<summary><strong>Essentials</strong> · Contest firmware · 8 previews</summary>
+<summary><strong>Essentials</strong> · Debug build · 8 previews</summary>
 
 | Screen | How to get there | Controls and behaviour |
 | --- | --- | --- |
@@ -56,7 +62,7 @@ The contest firmware has **Debug** and **Sensors**. The separate module 21 revis
 </details>
 
 <details>
-<summary><strong>Debug</strong> · Contest firmware · 6 previews</summary>
+<summary><strong>Debug</strong> · Debug build · 6 previews</summary>
 
 | Screen | How to get there | Controls and behaviour |
 | --- | --- | --- |
@@ -70,7 +76,7 @@ The contest firmware has **Debug** and **Sensors**. The separate module 21 revis
 </details>
 
 <details>
-<summary><strong>Daily life</strong> · Contest firmware · 12 previews</summary>
+<summary><strong>Daily life</strong> · Debug build · 12 previews</summary>
 
 | Screen | How to get there | Controls and behaviour |
 | --- | --- | --- |
@@ -90,18 +96,31 @@ The contest firmware has **Debug** and **Sensors**. The separate module 21 revis
 </details>
 
 <details>
-<summary><strong>New modes</strong> · Module 21 · 0fa3944 · 3 previews</summary>
+<summary><strong>New modes</strong> · Module 21 · 3c7f956 · 3 previews</summary>
 
 | Screen | How to get there | Controls and behaviour |
 | --- | --- | --- |
-| [Extended Home](evidence/05/extended.png) | Face → Menu | The newer module adds a third row. Arcade opens the full menu. Fly, Sounds and Clock skip directly to those pages. Use the contest build for the five Debug prompts and Sensors. |
+| [Extended Home](evidence/06/extended.png) | Face → Menu | Module 21 adds a third row. Arcade opens the full menu. Fly, SOS and Clock skip directly to those pages. On a box set up for the rover, Rover takes the place of Clock. The five Debug prompts and Sensors are in the separate Debug build. |
 | [Chat modes](evidence/05/modes.png) | Home → Chat | Choose Calm for regular replies, Play for jokes or Flirt for playful compliments. Flirt is a chat mode. Red opens its own Red Chip settings. Select Calm to switch back. |
 | [Red Chip](evidence/05/red.png) | Chat → Red | Choose Soft for gentle teasing or Savage for a sharper reply. Hell and All include strong language. Tap Start Red Chip to begin or Copy me for a higher-pitched replay. |
 
 </details>
 
 <details>
-<summary><strong>Arcade</strong> · Module 21 · 0fa3944 · 12 previews</summary>
+<summary><strong>SOS and Rover</strong> · Module 21 · 3c7f956 · 5 previews</summary>
+
+| Screen | How to get there | Controls and behaviour |
+| --- | --- | --- |
+| [Support in module 21](evidence/06/support.png) | Home → Support | Choose a feeling or situation to hear a recorded response. The bottom row opens Breathe, Focus or SOS. |
+| [SOS](evidence/06/sos.png) | Home → SOS | Press the red button to raise an alert in CircuitDigest Cloud. Nobody is told until the owner adds an automation there, by WhatsApp, SMS or email. It needs Wi-Fi and does not replace a phone call in an emergency. |
+| [SOS sent](evidence/06/sos-sent.png) | SOS → After a press | SENT appears only after the cloud confirms the alert. It does not mean that somebody has read it. Without a connection the box keeps trying for ten minutes and says so. I am safe now clears the alert. |
+| [Rover on the face](evidence/06/rover-face.png) | While the rover drives | An arrow shows the direction and the line beside it the speed, whoever is driving. Touch the face to stop the rover. |
+| [Rover](evidence/06/rover.png) | Home → Rover | A large STOP, the battery, the quality of the position, Go home and Photo. Say “rover forward”, “rover left” or “rover stop” from the face. The box does not listen on this page. The values shown are examples. |
+
+</details>
+
+<details>
+<summary><strong>Arcade</strong> · Module 21 · 3c7f956 · 12 previews</summary>
 
 | Screen | How to get there | Controls and behaviour |
 | --- | --- | --- |
@@ -109,7 +128,7 @@ The contest firmware has **Debug** and **Sensors**. The separate module 21 revis
 | [Drive](evidence/05/drive.png) | Arcade → Drive | Watch simulated left and right drive power, speed and turning as game commands arrive. The trail estimates the path. No physical motors are driven. |
 | [Talk](evidence/05/talk.png) | Arcade → Talk | Tap the face to hear Ghost or see a short joke. This is the Arcade character screen. Exit Arcade to use the listening controls in Chat. |
 | [Battle](evidence/05/battle.png) | Arcade → Battle | Track game score, level, armour, targets cleared and shot accuracy. Watch for hit feedback as the connected game updates. |
-| [Sounds](evidence/05/sounds.png) | Home → Sounds | Tap any of ten sound pads, from Horn and Siren to Won and Lost. Set the speaker level in Arcade settings if the box is quiet. |
+| [Sounds](evidence/05/sounds.png) | Arcade → Sounds | Tap any of ten sound pads, from Horn and Siren to Won and Lost. Set the speaker level in Arcade settings if the box is quiet. |
 | [Map](evidence/05/map.png) | Arcade → Map | Compare estimated distance driven with displacement from the start. Follow the trail and tap Clear to reset the route. This is a simulation. |
 | [Motion](evidence/05/motion.png) | Arcade → Motion | Tilt the box to move the level indicator. The readouts show tilt angle, hardest bump and turning speed. |
 | [Clock](evidence/05/clock.png) | Home → Clock | Read the time and date. Press Start to time a run, Stop to pause it and Reset to clear the stopwatch. |

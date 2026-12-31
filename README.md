@@ -42,7 +42,7 @@ The [React homepage](https://ghost.budeglobal.in/) brings the whole walkthrough 
 | --- | --- |
 | Debug build | The offline Mentor → Debug guide displays prompts. The developer controls the editor. A physical demonstration of this build is pending. |
 | Browser | This repository runs the interactive example, session notes and timer independently of the hardware. |
-| Optional owner dashboard | Pair devices, choose a mode and review an optional OpenAI draft before saving. The licensed dashboard and firmware sources stay private. |
+| Optional owner dashboard | Pair devices, choose a mode and review an optional OpenAI draft before saving. The licensed dashboard stays private; the separate Debug build firmware source is being published at `ghost-companion` *(pending)*. |
 
 [The React homepage](notes/06-react-home.md) · [How we built the screen guide](notes/05-screen-guide.md) · [Phone view](evidence/05/mobile.png)
 
@@ -206,6 +206,18 @@ A wash takes 35 minutes and hanging clothes takes another 10. Packing fits insid
 ![Leave By moves a morning plan earlier, then restores the original schedule](evidence/01/leave.gif)
 
 [Still image](evidence/01/leave.png) · This sketch uses a fixed routine with no buffer for delays.
+
+## Source code
+
+The companion projects are split into standalone public repositories under the `BUDEGlobalEnterprise` organisation *(links marked **pending** until those repositories are published)*:
+
+| Repository | What it contains | Status |
+| --- | --- | --- |
+| [zeus-dogfight](https://github.com/BUDEGlobalEnterprise/zeus-dogfight) | Zeus Dogfight browser plane game (pure JS sim + Three.js, procedural audio) | **Pending** |
+| [ares-arcade](https://github.com/BUDEGlobalEnterprise/ares-arcade) | Ares Arcade 100-level browser tank game (static build, local saves) | **Pending** |
+| [ghost-companion](https://github.com/BUDEGlobalEnterprise/ghost-companion) | Debug build ESP32-S3-BOX-3 firmware source (no voice packs; Module 21 is separate) | **Pending** |
+
+The optional owner dashboard uses a commercial starter licence and remains **private**. This public journal remains at [aravind-govindhasamy/gfg-codex-build-log](https://github.com/aravind-govindhasamy/gfg-codex-build-log).
 
 ## Reproduce the checks
 

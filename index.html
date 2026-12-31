@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Ghost Companion · Bude Made</title>
-  <meta name="description" content="Debug a tiny counting bug with Ghost. Change one line, run two local tests and explore 46 ESP32 screens and states from two firmware builds.">
+  <title>Ghost Companion · Module 21 build log</title>
+  <meta name="description" content="Watch a desk ghost drive a rover, explore 46 ESP32 screen previews and try a separate offline debugging exercise.">
+  <link rel="canonical" href="https://aravind-govindhasamy.github.io/gfg-codex-build-log/">
+  <meta property="og:title" content="Ghost Companion · Module 21 build log">
+  <meta property="og:image" content="https://aravind-govindhasamy.github.io/gfg-codex-build-log/evidence/07/ghost-module-21.jpg">
   <meta name="theme-color" content="#0066cc">
   <link rel="icon" href="brand/favicon.ico">
   <link rel="apple-touch-icon" href="brand/icon-192.png">
@@ -33,7 +36,7 @@
   <symbol id="box" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="3"/><path d="M10 16h4"/></symbol>
 </svg>
 <header><div class="wrap top">
-  <a class="brand" href="#demo" aria-label="Bude Made · Ghost Companion home"><img src="brand/bude-made-symbol.png" alt="" width="42" height="42"><span>Bude<span>Made</span><small>By Bude Global</small></span></a>
+  <a class="brand" href="#film" aria-label="Bude Made · Ghost Companion home"><img src="brand/bude-made-symbol.png" alt="" width="42" height="42"><span>Bude<span>Made</span><small>By Bude Global</small></span></a>
   <nav aria-label="Workspace">
     <button id="debug" aria-pressed="true"><svg><use href="#bug"/></svg>Debug</button>
     <button id="personal" aria-pressed="false"><svg><use href="#code"/></svg>My bug</button>
@@ -44,12 +47,29 @@
 </div></header>
 <main class="wrap">
   <div id="exercise">
-  <div class="hero">
+  <section class="film-story" id="film" aria-labelledby="film-title">
+    <div class="film-story-copy">
+      <div class="kicker">Module 21 · Contest film</div>
+      <h1 id="film-title">A desk ghost<br><span>that drives.</span></h1>
+      <p>Say “rover forward” and six wheels turn. Tap Ghost’s face and they stop. We tested both stop controls with the wheels raised.</p>
+      <a href="https://ghost.budeglobal.in/#screens">Explore all 46 screens <svg><use href="#out"/></svg></a>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" poster="evidence/07/ghost-module-21.jpg" aria-label="Ghost Companion contest film with English captions" src="https://ghost.budeglobal.in/films/ghost-module-21.mp4"></video>
+      <figcaption>1:15 · Illustrated bench test · English captions <a href="https://ghost.budeglobal.in/#film">Watch on Ghost ↗</a></figcaption>
+    </figure>
+  </section>
+  <aside class="film-tours" aria-label="Project screenshots">
+    <a href="https://ghost.budeglobal.in/fastapi-starter"><img src="evidence/07/fastapi-starter-1.webp" width="1200" height="630" alt="Example FastAPI dashboard"><span>FastAPI Starter <svg><use href="#out"/></svg></span></a>
+    <a href="https://ghost.budeglobal.in/bude-made-shop"><img src="evidence/07/bude-made-shop-1.webp" width="1200" height="630" alt="Shop window with a moon lamp"><span>Bude Made Shop <svg><use href="#out"/></svg></span></a>
+    <a href="https://ghost.budeglobal.in/circuitdigest-cloud"><img src="evidence/07/circuitdigest-cloud-1.webp" width="1200" height="630" alt="Public cloud platform overview"><span>CircuitDigest Cloud <svg><use href="#out"/></svg></span></a>
+  </aside>
+  <div class="hero" id="demo">
     <canvas width="448" height="84" aria-hidden="true"></canvas>
     <img class="mascot" alt="" src="ghost.svg">
     <div class="intro">
-      <div class="kicker"><i></i>Ghost Companion · Offline mentor</div>
-      <h1>One bug <span>at a time.</span></h1>
+      <div class="kicker"><i></i>Separate Debug build · Offline mentor</div>
+      <h2 id="exercise-title">One bug <span>at a time.</span></h2>
       <p>Ghost asks the questions. You find the fix.</p>
     </div>
   </div>

@@ -12,7 +12,9 @@ const scripts = ['skyline.js','mentor.js','screens.js','tour.js'];
 const images = globalThis.ghostGuide.flatMap(g => g.pages.map(p => p.image));
 const fonts = ['inter-latin-wght-normal','jetbrains-mono-latin-wght-normal','poppins-latin-700-normal'];
 const assets = ['ghost.svg','brand/favicon.ico','brand/icon-192.png','brand/bude-made-symbol.png',
-  ...fonts.map(name => 'brand/'+name+'.woff2'), ...images];
+  ...fonts.map(name => 'brand/'+name+'.woff2'), ...images,
+  'evidence/07/ghost-module-21.jpg', 'evidence/07/fastapi-starter-1.webp',
+  'evidence/07/bude-made-shop-1.webp', 'evidence/07/circuitdigest-cloud-1.webp'];
 const licenses = ['inter','poppins','jetbrains-mono'].map(name => 'brand/'+name+'-LICENSE.txt');
 const files = ['index.html',...styles,...scripts,...assets,...licenses];
 await mkdir(site,{recursive:true});
@@ -26,8 +28,10 @@ for (const file of files) {
   await copyFile(join(root,file),target);
 }
 
-const types = {'.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.svg':'image/svg+xml'};
-let html = await read('index.html');
+const types = {'.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.svg':'image/svg+xml'};
+let html = (await read('index.html'))
+  .replace(/<link rel="canonical" [^>]+>/,'')
+  .replace(/<meta property="og:[^>]+>/g,'');
 for (const file of styles) {
   const css = await read(file);
   html = html.replace('<link rel="stylesheet" href="'+file+'">', () => '<style>'+css+'</style>');

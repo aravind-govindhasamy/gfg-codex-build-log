@@ -2,6 +2,16 @@
 
 **GFG × OpenAI Build with Codex** · Module 21 · ESP32-S3-BOX-3
 
+**[Watch the 75-second film](https://ghost.budeglobal.in/#film)** · [Open the interactive build log](https://aravind-govindhasamy.github.io/gfg-codex-build-log/) · [Film notes and six screenshots](notes/07-contest-film.md)
+
+[![Play the illustrated film. Ghost responds to a voice command beside a six-wheel rover on a stand.](evidence/07/ghost-module-21.jpg)](https://ghost.budeglobal.in/#film)
+
+*Illustrated bench test · PC screen renders · English captions* · [Direct MP4](https://ghost.budeglobal.in/films/ghost-module-21.mp4)
+
+| [FastAPI Starter](https://ghost.budeglobal.in/fastapi-starter) | [Bude Made Shop](https://ghost.budeglobal.in/bude-made-shop) | [CircuitDigest Cloud](https://ghost.budeglobal.in/circuitdigest-cloud) |
+| --- | --- | --- |
+| [![Starter demo dashboard](evidence/07/fastapi-starter-1.webp)](https://ghost.budeglobal.in/fastapi-starter) | [![Moon lamp in the storefront](evidence/07/bude-made-shop-1.webp)](https://ghost.budeglobal.in/bude-made-shop) | [![Public IoT platform overview](evidence/07/circuitdigest-cloud-1.webp)](https://ghost.budeglobal.in/circuitdigest-cloud) |
+
 Ghost keeps track of reminders and focus sessions at your desk. It recognises 359 phrases offline and sends open-ended questions to a Jetson Orin NX. Say “rover forward” to request a short move from a six-wheel rover. Say “rover stop” or tap Ghost’s face to stop it.
 
 **[Explore the homepage](https://ghost.budeglobal.in/)** · [Voice and rover](https://ghost.budeglobal.in/#drive) · [Cloud and SOS](https://ghost.budeglobal.in/#cloud) · [Games](https://ghost.budeglobal.in/#games) · [Hardware](https://ghost.budeglobal.in/#parts) · [46 screens](https://ghost.budeglobal.in/#screens)
@@ -143,9 +153,9 @@ The separate Debug build has **Debug** and **Sensors**. Module 21 revision **3c7
 
 ## Offline workshop archive
 
-The original workshop exercise is preserved here so you can reproduce the earlier captures offline. Run `npm run bundle` with Node 22 or newer. The deployed site is built separately from the React app.
+The original workshop exercise is preserved here so you can reproduce the earlier captures offline. Run `npm run bundle` with Node 22 or newer. GitHub Pages publishes only the reviewed files in `build/site/`. The [Ghost homepage](https://ghost.budeglobal.in/) is a separate React app.
 
-For an offline handout, open `build/Ghost-Companion.html`. The browser exercise, tour, fonts and artwork are embedded. Visiting the shop, starter or GitHub requires a connection.
+For an offline handout, open `build/Ghost-Companion.html`. The browser exercise, tour, fonts and artwork are embedded. The film streams from the Ghost homepage. Playing it or visiting external sites requires a connection.
 
 Edit the screen descriptions in [screens.js](screens.js) and run `npm run guide` to refresh the tables. Keep the font licences in [brand](brand/) with the assets.
 

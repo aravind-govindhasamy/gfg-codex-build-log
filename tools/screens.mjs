@@ -16,6 +16,12 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const capture = name => page.screenshot({path:'build/'+name+width+'.png',fullPage:true});
     await capture('demo');
+    const film = page.locator('#film video');
+    assert.equal(await film.getAttribute('preload'),'none');
+    assert.equal(await film.getAttribute('src'),'https://ghost.budeglobal.in/films/ghost-module-21.mp4');
+    assert.equal(await page.locator('.film-tours img').count(),3);
+    await page.locator('.film-tours img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(await page.locator('.products a').evaluateAll(links=>links.map(a=>a.href)),
       ['https://starter.budeglobal.in/','https://shop.budeglobal.in/']);
     await page.locator('#screensLink').click();

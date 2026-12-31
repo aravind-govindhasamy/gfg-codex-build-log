@@ -24,9 +24,11 @@
     document.querySelector('nav').hidden = !!page;
     if (!page) {
       document.title = title;
-      if (!entering) window.scrollTo(0,0);
+      if (hash === '#demo' || hash === '#film') get(hash.slice(1)).scrollIntoView();
+      else if (!entering) window.scrollTo(0,0);
       return;
     }
+    document.querySelector('.film-story video').pause();
     active = pages.indexOf(page);
     const group = groups.find(g => g.pages.includes(page));
     document.title = page.title + ' · Ghost Companion screen guide';

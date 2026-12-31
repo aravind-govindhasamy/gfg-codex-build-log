@@ -153,11 +153,12 @@
     find('workspace').hidden = active || personal;
     find('notebook').hidden = !personal;
     find('timer').hidden = !active;
-    document.querySelector('h1').innerHTML = active ? 'Time to <span>focus.</span>' : 'One bug <span>at a time.</span>';
+    find('exercise-title').innerHTML = active ? 'Time to <span>focus.</span>' : 'One bug <span>at a time.</span>';
     document.querySelector('.intro p').textContent = active
       ? 'One quiet stretch for your next experiment.'
       : 'Ghost asks the questions. You find the fix.';
-    window.scrollTo(0, 0);
+    document.querySelector('.film-story video').pause();
+    find('demo').scrollIntoView({block:'start'});
   }
   find('debug').onclick = () => showFocus(false);
   find('personal').onclick = () => showFocus(false, true);

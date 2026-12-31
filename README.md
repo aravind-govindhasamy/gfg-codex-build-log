@@ -4,6 +4,8 @@
 
 **[Watch the 75-second film](https://ghost.budeglobal.in/#film)** · [Open the interactive build log](https://aravind-govindhasamy.github.io/gfg-codex-build-log/) · [Film notes and six screenshots](notes/07-contest-film.md)
 
+**Codex Evidence Pack:** [Download PDF](evidence/08/Ghost_Companion_Codex_Evidence_Pack.pdf) · [Download ZIP with activity ledgers](evidence/08/Ghost_Companion_Codex_Evidence_Pack.zip) · [Methodology and verification](notes/08-codex-evidence-pack.md)
+
 [![Play the illustrated film. Ghost responds to a voice command beside a six-wheel rover on a stand.](evidence/07/ghost-module-21.jpg)](https://ghost.budeglobal.in/#film)
 
 *Illustrated bench test · PC screen renders · English captions* · [Direct MP4](https://ghost.budeglobal.in/films/ghost-module-21.mp4)

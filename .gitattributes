@@ -1,0 +1,3 @@
+# Keep evidence download bytes exact on Windows and other platforms.
+*.pdf binary
+*.zip binary
